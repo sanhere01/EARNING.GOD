@@ -9,6 +9,17 @@
 <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800;900&family=Outfit:wght@500;700;800;900&display=swap" rel="stylesheet">
 <!-- FontAwesome 6 Icons -->
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Earn With San | Ultimate Earning Hub</title>
+
+<!-- Modern Typography -->
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800;900&family=Outfit:wght@500;700;800;900&display=swap" rel="stylesheet">
+<!-- FontAwesome 6 Icons -->
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
 
 <style>
 /* --- CORE DESIGN SYSTEM --- */
@@ -30,6 +41,740 @@
   font-family: 'Plus Jakarta Sans', sans-serif;
   scroll-behavior: smooth;
 }
+
+body {
+  background: var(--bg-dark);
+  color: var(--text-main);
+  overflow-x: hidden;
+  position: relative;
+}
+
+/* --- DYNAMIC BACKGROUND & ORBS --- */
+.bg-decor {
+  position: fixed;
+  inset: 0;
+  z-index: -2;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.glow-orb {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(140px);
+  opacity: 0.35;
+}
+
+.orb-gold {
+  width: 500px;
+  height: 500px;
+  background: var(--neon-gold);
+  top: -100px;
+  right: -100px;
+  animation: floatOrb 12s infinite alternate ease-in-out;
+}
+
+.orb-purple {
+  width: 600px;
+  height: 600px;
+  background: var(--neon-purple);
+  bottom: -150px;
+  left: -150px;
+  animation: floatOrb 16s infinite alternate ease-in-out;
+}
+
+@keyframes floatOrb {
+  0% { transform: translate(0, 0) scale(1); }
+  100% { transform: translate(-80px, 80px) scale(1.15); }
+}
+
+/* --- NAVIGATION --- */
+nav {
+  position: fixed;
+  top: 15px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 92%;
+  max-width: 1250px;
+  padding: 12px 28px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-radius: 100px;
+  background: rgba(12, 16, 32, 0.85);
+  backdrop-filter: blur(20px);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  z-index: 1000;
+  box-shadow: 0 15px 35px rgba(0, 0, 0, 0.6), 0 0 15px rgba(0, 240, 255, 0.15);
+}
+
+.logo {
+  font-family: 'Outfit', sans-serif;
+  font-size: 24px;
+  font-weight: 900;
+  letter-spacing: -0.5px;
+  background: linear-gradient(135deg, var(--neon-gold), var(--neon-cyan));
+  -webkit-background-clip: text;
+  color: transparent;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.logo-avatar {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, var(--neon-gold), var(--neon-purple));
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #000;
+  font-weight: 900;
+  box-shadow: 0 0 12px var(--neon-gold);
+}
+
+.menu {
+  display: flex;
+  gap: 10px;
+}
+
+.menu a {
+  text-decoration: none;
+  color: #cbd5e1;
+  padding: 10px 20px;
+  border-radius: 100px;
+  font-weight: 700;
+  font-size: 14px;
+  transition: all 0.3s ease;
+}
+
+.menu a:hover {
+  color: #fff;
+  background: rgba(0, 240, 255, 0.15);
+  box-shadow: 0 0 15px rgba(0, 240, 255, 0.3);
+}
+
+/* --- HERO SECTION --- */
+.hero {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 40px;
+  padding: 140px 8% 60px;
+  max-width: 1400px;
+  margin: 0 auto;
+}
+
+.hero-left {
+  flex: 1.2;
+}
+
+.badge-vip {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 20px;
+  border-radius: 100px;
+  background: rgba(255, 183, 3, 0.12);
+  border: 1px solid var(--neon-gold);
+  color: var(--neon-gold);
+  font-size: 13px;
+  font-weight: 800;
+  letter-spacing: 1.5px;
+  margin-bottom: 24px;
+  text-transform: uppercase;
+  box-shadow: 0 0 20px rgba(255, 183, 3, 0.3);
+}
+
+.hero-left h1 {
+  font-family: 'Outfit', sans-serif;
+  font-size: 58px;
+  line-height: 1.08;
+  font-weight: 900;
+  letter-spacing: -1px;
+  margin-bottom: 24px;
+}
+
+.hero-left h1 span.gold-txt {
+  background: linear-gradient(135deg, #ffe600, #ffb703);
+  -webkit-background-clip: text;
+  color: transparent;
+  text-shadow: 0 0 30px rgba(255, 183, 3, 0.4);
+}
+
+.hero-left h1 span.cyan-txt {
+  background: linear-gradient(135deg, #00f0ff, #7000ff);
+  -webkit-background-clip: text;
+  color: transparent;
+}
+
+.hero-left p {
+  font-size: 18px;
+  line-height: 1.6;
+  color: var(--text-muted);
+  margin-bottom: 36px;
+  max-width: 580px;
+}
+
+.hero-btns {
+  display: flex;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+.btn-glow-gold {
+  text-decoration: none;
+  padding: 18px 36px;
+  border-radius: 100px;
+  font-weight: 800;
+  font-size: 16px;
+  color: #000;
+  background: linear-gradient(135deg, #ffe600, var(--neon-gold));
+  box-shadow: 0 10px 30px rgba(255, 183, 3, 0.4), inset 0 2px 2px rgba(255, 255, 255, 0.8);
+  transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.btn-glow-gold:hover {
+  transform: translateY(-4px) scale(1.04);
+  box-shadow: 0 15px 40px rgba(255, 183, 3, 0.6);
+}
+
+.btn-glow-cyan {
+  text-decoration: none;
+  padding: 18px 36px;
+  border-radius: 100px;
+  font-weight: 800;
+  font-size: 16px;
+  color: #fff;
+  background: rgba(0, 240, 255, 0.1);
+  border: 1px solid var(--neon-cyan);
+  box-shadow: 0 0 20px rgba(0, 240, 255, 0.2);
+  transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.btn-glow-cyan:hover {
+  background: var(--neon-cyan);
+  color: #000;
+  transform: translateY(-4px);
+  box-shadow: 0 15px 35px rgba(0, 240, 255, 0.5);
+}
+
+/* HERO RIGHT */
+.hero-right {
+  flex: 1;
+  position: relative;
+  display: flex;
+  justify-content: center;
+}
+
+.hero-art-wrapper {
+  position: relative;
+  width: 100%;
+  max-width: 440px;
+}
+
+.cartoon-main {
+  width: 100%;
+  border-radius: 32px;
+  border: 2px solid rgba(255, 255, 255, 0.2);
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.8), 0 0 40px rgba(157, 78, 221, 0.3);
+  animation: floatArt 4s infinite ease-in-out alternate;
+}
+
+@keyframes floatArt {
+  0% { transform: translateY(0px) rotate(0deg); }
+  100% { transform: translateY(-15px) rotate(2deg); }
+}
+
+.floating-money-badge {
+  position: absolute;
+  padding: 12px 20px;
+  background: rgba(12, 16, 32, 0.9);
+  border: 1px solid var(--neon-green);
+  border-radius: 20px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  box-shadow: 0 10px 30px rgba(0, 255, 102, 0.3);
+  backdrop-filter: blur(10px);
+}
+
+.badge-top-left {
+  top: -20px;
+  left: -20px;
+  animation: pulseBadge 3s infinite alternate;
+}
+
+.badge-bottom-right {
+  bottom: -20px;
+  right: -20px;
+  animation: pulseBadge 3s infinite 1.5s alternate;
+}
+
+@keyframes pulseBadge {
+  0% { transform: scale(0.95); }
+  100% { transform: scale(1.05); }
+}
+
+/* --- LIVE TICKER --- */
+.ticker-wrap {
+  width: 100%;
+  background: rgba(0, 0, 0, 0.6);
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+  padding: 16px 0;
+  overflow: hidden;
+  position: relative;
+}
+
+.ticker-move {
+  display: flex;
+  gap: 50px;
+  width: max-content;
+  animation: tickerAnim 25s linear infinite;
+}
+
+@keyframes tickerAnim {
+  0% { transform: translateX(0); }
+  100% { transform: translateX(-50%); }
+}
+
+.ticker-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-weight: 700;
+  font-size: 15px;
+}
+
+.ticker-item span {
+  color: var(--neon-green);
+  font-size: 16px;
+}
+
+/* --- APPS SHOWCASE --- */
+.apps-section {
+  padding: 100px 8%;
+  max-width: 1400px;
+  margin: 0 auto;
+}
+
+.section-title {
+  text-align: center;
+  margin-bottom: 60px;
+}
+
+.section-title h2 {
+  font-family: 'Outfit', sans-serif;
+  font-size: 48px;
+  font-weight: 900;
+  margin-bottom: 12px;
+  background: linear-gradient(135deg, #fff, var(--neon-gold));
+  -webkit-background-clip: text;
+  color: transparent;
+}
+
+.section-title p {
+  color: var(--text-muted);
+  font-size: 18px;
+}
+
+.apps-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
+  gap: 32px;
+}
+
+.app-card-3d {
+  background: var(--card-bg);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 30px;
+  padding: 30px;
+  backdrop-filter: blur(20px);
+  position: relative;
+  overflow: hidden;
+  transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+.app-card-3d:hover {
+  transform: translateY(-12px) scale(1.02);
+  border-color: var(--neon-gold);
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.8), 0 0 30px rgba(255, 183, 3, 0.25);
+}
+
+.app-card-head {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin-bottom: 24px;
+}
+
+.app-card-icon {
+  width: 65px;
+  height: 65px;
+  border-radius: 20px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 28px;
+  color: #fff;
+  border: 2px solid var(--neon-cyan);
+  box-shadow: 0 0 15px rgba(0, 240, 255, 0.4);
+}
+
+.app-card-head h3 {
+  font-family: 'Outfit', sans-serif;
+  font-size: 26px;
+  font-weight: 800;
+}
+
+.app-info-list {
+  background: rgba(0, 0, 0, 0.3);
+  border-radius: 18px;
+  padding: 16px;
+  margin-bottom: 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.app-info-row {
+  display: flex;
+  justify-content: space-between;
+  font-size: 14px;
+}
+
+.app-info-row span {
+  color: var(--text-muted);
+}
+
+.app-info-row strong {
+  color: var(--neon-green);
+  font-weight: 800;
+}
+
+.btn-app-join {
+  display: block;
+  width: 100%;
+  text-align: center;
+  padding: 16px;
+  border-radius: 100px;
+  background: linear-gradient(135deg, var(--neon-cyan), #0072ff);
+  color: #fff;
+  text-decoration: none;
+  font-weight: 800;
+  font-size: 16px;
+  letter-spacing: 0.5px;
+  box-shadow: 0 8px 25px rgba(0, 240, 255, 0.3);
+  transition: all 0.3s ease;
+}
+
+.btn-app-join:hover {
+  box-shadow: 0 12px 35px rgba(0, 240, 255, 0.6);
+  transform: scale(1.02);
+}
+
+/* --- CONTACT DETAILS SECTION --- */
+.contact-section {
+  padding: 80px 8% 120px;
+  max-width: 1300px;
+  margin: 0 auto;
+}
+
+.contact-cards-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 24px;
+  margin-top: 40px;
+}
+
+.social-glass-card {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  padding: 24px;
+  border-radius: 24px;
+  background: rgba(18, 22, 42, 0.75);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  text-decoration: none;
+  color: #fff;
+  backdrop-filter: blur(20px);
+  transition: all 0.35s ease;
+  position: relative;
+  overflow: hidden;
+}
+
+.social-glass-card:hover {
+  transform: translateY(-8px) scale(1.02);
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.6);
+}
+
+.social-icon-box {
+  width: 60px;
+  height: 60px;
+  border-radius: 20px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 28px;
+  color: #fff;
+  flex-shrink: 0;
+}
+
+.social-card-details h4 {
+  font-family: 'Outfit', sans-serif;
+  font-size: 20px;
+  font-weight: 800;
+  margin-bottom: 4px;
+}
+
+.social-card-details p {
+  font-size: 13px;
+  color: var(--text-muted);
+}
+
+.card-telegram .social-icon-box {
+  background: linear-gradient(135deg, #0088cc, #24A1DE);
+  box-shadow: 0 8px 20px rgba(36, 161, 222, 0.4);
+}
+.card-telegram:hover {
+  border-color: #24A1DE;
+  box-shadow: 0 15px 30px rgba(36, 161, 222, 0.3);
+}
+
+.card-whatsapp .social-icon-box {
+  background: linear-gradient(135deg, #25D366, #128C7E);
+  box-shadow: 0 8px 20px rgba(37, 211, 102, 0.4);
+}
+.card-whatsapp:hover {
+  border-color: #25D366;
+  box-shadow: 0 15px 30px rgba(37, 211, 102, 0.3);
+}
+
+.card-instagram .social-icon-box {
+  background: linear-gradient(135deg, #f09433, #e6683c, #dc2743, #cc2366, #bc1888);
+  box-shadow: 0 8px 20px rgba(220, 39, 67, 0.4);
+}
+.card-instagram:hover {
+  border-color: #dc2743;
+  box-shadow: 0 15px 30px rgba(220, 39, 67, 0.3);
+}
+
+/* --- FOOTER --- */
+footer {
+  padding: 50px 20px;
+  text-align: center;
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
+  background: rgba(4, 6, 14, 0.95);
+}
+
+footer h3 {
+  font-family: 'Outfit', sans-serif;
+  font-size: 26px;
+  font-weight: 800;
+  color: var(--neon-gold);
+  margin-bottom: 8px;
+}
+
+footer p {
+  color: var(--text-muted);
+  font-size: 14px;
+}
+
+@media(max-width: 900px) {
+  .menu { display: none; }
+  .hero { flex-direction: column; text-align: center; padding-top: 120px; }
+  .hero-left h1 { font-size: 42px; }
+  .hero-left p { margin: 0 auto 30px; }
+  .hero-btns { justify-content: center; }
+  .hero-art-wrapper { max-width: 320px; margin-top: 20px; }
+}
+</style>
+</head>
+<body>
+
+<!-- Background Orbs -->
+<div class="bg-decor">
+  <div class="glow-orb orb-gold"></div>
+  <div class="glow-orb orb-purple"></div>
+</div>
+
+<!-- Navigation -->
+<nav>
+  <div class="logo">
+    <div class="logo-avatar">S</div>
+    Earn With San
+  </div>
+  <div class="menu">
+    <a href="#">Home</a>
+    <a href="#apps">Earning Platforms</a>
+    <a href="#contact">Contact Support</a>
+  </div>
+</nav>
+
+<!-- Hero Section -->
+<section class="hero">
+  <div class="hero-left">
+    <div class="badge-vip">
+      <i class="fa-solid fa-crown"></i> VIP EARNING ECOSYSTEM
+    </div>
+    <h1>Make Real <span class="gold-txt">Cash & USDT</span> Every Single Day <span class="cyan-txt">🚀</span></h1>
+    <p>Join top verified referral platforms, earn maximum daily commissions up to 4.0%, and get direct 24/7 support.</p>
+    <div class="hero-btns">
+      <a href="#apps" class="btn-glow-gold"><i class="fa-solid fa-sack-dollar"></i> View All Contracts</a>
+      <a href="https://t.me/earnwithsan" target="_blank" class="btn-glow-cyan"><i class="fab fa-telegram"></i> Join Telegram Channel</a>
+    </div>
+  </div>
+
+  <div class="hero-right">
+    <div class="hero-art-wrapper">
+      <img src="https://images.unsplash.com/photo-1579621970563-ebec7560ff3e?auto=format&fit=crop&w=800&q=80" alt="Money Concept" class="cartoon-main">
+      
+      <div class="floating-money-badge badge-top-left">
+        <i class="fa-solid fa-money-bill-trend-up" style="color:var(--neon-green); font-size: 24px;"></i>
+        <div>
+          <div style="font-size: 11px; color: var(--text-muted);">Daily Payouts</div>
+          <strong style="color: #fff; font-size: 15px;">100% Verified</strong>
+        </div>
+      </div>
+
+      <div class="floating-money-badge badge-bottom-right">
+        <i class="fa-solid fa-gem" style="color:var(--neon-gold); font-size: 24px;"></i>
+        <div>
+          <div style="font-size: 11px; color: var(--text-muted);">Highest Yield</div>
+          <strong style="color: #fff; font-size: 15px;">Up to 4.0% Profit</strong>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Live Ticker -->
+<div class="ticker-wrap">
+  <div class="ticker-move">
+    <div class="ticker-item"><i class="fa-solid fa-circle-check" style="color:var(--neon-green)"></i> DIWAPAY: <span>4.0% Commission Active</span></div>
+    <div class="ticker-item"><i class="fa-solid fa-bolt" style="color:var(--neon-gold)"></i> LINKPAY: <span>Selling Fast 🔥</span></div>
+    <div class="ticker-item"><i class="fa-solid fa-circle-check" style="color:var(--neon-green)"></i> SHAKTIPAY: <span>3.8% Profit • ₹1000 Daily</span></div>
+    <div class="ticker-item"><i class="fa-solid fa-rocket" style="color:var(--neon-cyan)"></i> COMEPAY: <span>Selling Super Fast 🔥</span></div>
+    <div class="ticker-item"><i class="fa-solid fa-coins" style="color:var(--neon-gold)"></i> WECOINPAY: <span>USDT Rate ₹111</span></div>
+    <div class="ticker-item"><i class="fa-solid fa-shield-halved" style="color:var(--neon-green)"></i> DDPAY: <span>₹1500 Daily Bonus</span></div>
+  </div>
+</div>
+
+<!-- Apps Grid Section -->
+<section id="apps" class="apps-section">
+  <div class="section-title">
+    <h2>🔥 Premium Earning Platforms</h2>
+    <p>Choose a platform below and start earning instant commissions!</p>
+  </div>
+
+  <div class="apps-grid">
+
+    <!-- Card 1: DIWAPAY -->
+    <div class="app-card-3d">
+      <div class="app-card-head">
+        <div class="app-card-icon" style="background: rgba(99, 102, 241, 0.2); border-color: #6366f1;">
+          <i class="fa-solid fa-mobile-screen-button"></i>
+        </div>
+        <div>
+          <h3>DIWAPAY</h3>
+          <span style="font-size: 12px; color: var(--neon-gold); font-weight: 700;">★ TOP RATED</span>
+        </div>
+      </div>
+      <div class="app-info-list">
+        <div class="app-info-row"><span>Commission</span><strong>4.0% Profit</strong></div>
+        <div class="app-info-row"><span>Daily Bonus</span><strong>Up to ₹1,500</strong></div>
+      </div>
+      <a class="btn-app-join" href="https://install.diwapwork.net/#/?invite=jbWLxw" target="_blank" rel="noopener noreferrer">JOIN DIWAPAY</a>
+    </div>
+
+    <!-- Card 2: LINKPAY -->
+    <div class="app-card-3d">
+      <div class="app-card-head">
+        <div class="app-card-icon" style="background: rgba(239, 68, 68, 0.2); border-color: #ef4444;">
+          <i class="fa-solid fa-bolt"></i>
+        </div>
+        <div>
+          <h3>LINKPAY</h3>
+          <span style="font-size: 12px; color: var(--neon-cyan); font-weight: 700;">⚡ SELLING FAST</span>
+        </div>
+      </div>
+      <div class="app-info-list">
+        <div class="app-info-row"><span>Commission</span><strong>4.0% Profit</strong></div>
+        <div class="app-info-row"><span>Status</span><strong>Selling Fast 🔥</strong></div>
+      </div>
+      <a class="btn-app-join" href="https://mobile.linkpulsex.com/#/pages/auth/register?invite=DfQENK" target="_blank" rel="noopener noreferrer">JOIN LINKPAY</a>
+    </div>
+
+    <!-- Card 3: SHAKTIPAY -->
+    <div class="app-card-3d">
+      <div class="app-card-head">
+        <div class="app-card-icon" style="background: rgba(245, 158, 11, 0.2); border-color: #f59e0b;">
+          <i class="fa-solid fa-indian-rupee-sign"></i>
+        </div>
+        <div>
+          <h3>SHAKTIPAY</h3>
+          <span style="font-size: 12px; color: var(--neon-green); font-weight: 700;">✔ INSTANT PAYOUT</span>
+        </div>
+      </div>
+      <div class="app-info-list">
+        <div class="app-info-row"><span>Commission</span><strong>3.8% Profit</strong></div>
+        <div class="app-info-row"><span>Daily Earning</span><strong>Up to ₹1,000</strong></div>
+      </div>
+      <a class="btn-app-join" href="https://shaktipay.net/#/?invite=xB32Pu" target="_blank" rel="noopener noreferrer">JOIN SHAKTIPAY</a>
+    </div>
+
+    <!-- Card 4: COMEPAY -->
+    <div class="app-card-3d">
+      <div class="app-card-head">
+        <div class="app-card-icon" style="background: rgba(139, 92, 246, 0.2); border-color: #8b5cf6;">
+          <i class="fa-solid fa-rocket"></i>
+        </div>
+        <div>
+          <h3>COMEPAY</h3>
+          <span style="font-size: 12px; color: var(--neon-gold); font-weight: 700;">🔥 SUPER FAST</span>
+        </div>
+      </div>
+      <div class="app-info-list">
+        <div class="app-info-row"><span>Commission</span><strong>3.0% Profit</strong></div>
+        <div class="app-info-row"><span>Daily Bonus</span><strong>Up to ₹1,500</strong></div>
+      </div>
+      <a class="btn-app-join" href="https://comepaydown.net/#/?invite=dgTDDn" target="_blank" rel="noopener noreferrer">JOIN COMEPAY</a>
+    </div>
+
+    <!-- Card 5: WECOINPAY -->
+    <div class="app-card-3d">
+      <div class="app-card-head">
+        <div class="app-card-icon" style="background: rgba(16, 185, 129, 0.2); border-color: #10b981;">
+          <i class="fa-solid fa-coins"></i>
+        </div>
+        <div>
+          <h3>WECOINPAY</h3>
+          <span style="font-size: 12px; color: var(--neon-cyan); font-weight: 700;">💎 BEST FOR USDT</span>
+        </div>
+      </div>
+      <div class="app-info-list">
+        <div class="app-info-row"><span>Commission</span><strong>4.0% Profit</strong></div>
+        <div class="app-info-row"><span>USDT Rate</span><strong>₹111 / USDT</strong></div>
+      </div>
+      <a class="btn-app-join" href="https://install.wecoin.top/#/?invite=aUCSZp" target="_blank" rel="noopener noreferrer">JOIN WECOINPAY</a>
+    </div>
+
+    <!-- Card 6: DDPAY -->
+    <div class="app-card-3d">
+      <div class="app-card-head">
+        <div class="app-card-icon" style="background: rgba(59, 130, 246, 0.2); border-color: #3b82f6;">
+          <i class="fa-solid fa-shield-halved"></i>
+        </div>
+
 
 body {
   background: var(--bg-dark);
