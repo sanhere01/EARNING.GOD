@@ -7,8 +7,9 @@
     <style>
         :root {
             --bg: #060913;
-            --card-bg: rgba(15, 23, 42, 0.8);
+            --card-bg: rgba(15, 23, 42, 0.82);
             --gold-gradient: linear-gradient(135deg, #FFF3B0 0%, #CA9E42 50%, #8A641A 100%);
+            --profit-green: #00ff88;
         }
 
         * {
@@ -27,29 +28,29 @@
         }
 
         body {
-            padding: 20px 14px 100px; /* Ample bottom padding so nothing gets hidden */
+            padding: 20px 14px 120px;
             display: flex;
             flex-direction: column;
             align-items: center;
             position: relative;
         }
 
-        /* Ambient Glow Lights */
+        /* Ambient Glow Spheres */
         .ambient-sphere {
             position: fixed;
             border-radius: 50%;
             filter: blur(100px);
             pointer-events: none;
             z-index: 0;
-            opacity: 0.3;
+            opacity: 0.28;
             animation: floatGlow 8s infinite alternate ease-in-out;
         }
         .sphere-1 { width: 320px; height: 320px; top: -50px; left: -80px; background: #0066ff; }
-        .sphere-2 { width: 350px; height: 350px; bottom: 50px; right: -80px; background: #ff9900; animation-delay: 2.5s; }
+        .sphere-2 { width: 350px; height: 350px; bottom: 80px; right: -80px; background: #ff9900; animation-delay: 2.5s; }
 
         @keyframes floatGlow {
             0% { transform: scale(1) translateY(0); opacity: 0.2; }
-            100% { transform: scale(1.15) translateY(20px); opacity: 0.4; }
+            100% { transform: scale(1.15) translateY(20px); opacity: 0.38; }
         }
 
         .container {
@@ -62,7 +63,7 @@
         /* VIP Header */
         header {
             text-align: center;
-            margin-bottom: 22px;
+            margin-bottom: 20px;
         }
 
         .vip-pill {
@@ -88,9 +89,9 @@
         .live-dot {
             width: 6px;
             height: 6px;
-            background: #00ff88;
+            background: var(--profit-green);
             border-radius: 50%;
-            box-shadow: 0 0 8px #00ff88;
+            box-shadow: 0 0 8px var(--profit-green);
             animation: pulse 1.5s infinite;
         }
         @keyframes pulse { 0%, 100% { opacity: 1; } 50% { opacity: 0.3; } }
@@ -105,10 +106,34 @@
             -webkit-text-fill-color: transparent;
         }
 
-        p.subtitle {
-            color: #7e8b9f;
-            font-size: 12px;
-            line-height: 1.4;
+        /* Daily Profit Hero Card */
+        .profit-banner {
+            background: linear-gradient(135deg, rgba(0, 255, 136, 0.12), rgba(0, 102, 255, 0.12));
+            border: 1px solid rgba(0, 255, 136, 0.3);
+            box-shadow: 0 8px 25px rgba(0, 255, 136, 0.1);
+            border-radius: 16px;
+            padding: 12px 16px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 20px;
+            backdrop-filter: blur(10px);
+        }
+        .profit-title {
+            font-size: 11px;
+            font-weight: 700;
+            color: #94a3b8;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+        .profit-amount {
+            font-size: 17px;
+            font-weight: 900;
+            color: var(--profit-green);
+            display: flex;
+            align-items: center;
+            gap: 4px;
+            text-shadow: 0 0 12px rgba(0, 255, 136, 0.4);
         }
 
         /* Cards List */
@@ -137,7 +162,7 @@
             display: flex;
             align-items: center;
             justify-content: space-between;
-            margin-bottom: 12px;
+            margin-bottom: 10px;
         }
 
         .card-brand {
@@ -147,8 +172,8 @@
         }
 
         .brand-icon {
-            width: 48px;
-            height: 48px;
+            width: 46px;
+            height: 46px;
             border-radius: 14px;
             display: flex;
             align-items: center;
@@ -162,8 +187,8 @@
         .icon-coral { background: radial-gradient(circle at 30% 30%, #ff4b72, #bd0a32); }
 
         .brand-icon svg {
-            width: 26px;
-            height: 26px;
+            width: 24px;
+            height: 24px;
             filter: drop-shadow(0 2px 4px rgba(0,0,0,0.3));
         }
 
@@ -187,29 +212,32 @@
         .pill-gold { background: rgba(255, 183, 0, 0.15); color: #ffd000; border: 1px solid rgba(255, 183, 0, 0.3); }
         .pill-coral { background: rgba(255, 59, 104, 0.15); color: #ff7594; border: 1px solid rgba(255, 59, 104, 0.3); }
 
-        .earning-stat {
+        /* Commission Callout */
+        .commission-badge {
+            background: rgba(0, 255, 136, 0.08);
+            border: 1px solid rgba(0, 255, 136, 0.3);
+            border-radius: 10px;
+            padding: 5px 10px;
             text-align: right;
         }
-        .stat-label {
-            font-size: 9px;
-            color: #64748b;
-            font-weight: 700;
+        .comm-label {
+            font-size: 8px;
+            color: #6ee7b7;
+            font-weight: 800;
             text-transform: uppercase;
+            letter-spacing: 0.5px;
         }
-        .stat-value {
-            font-size: 12px;
+        .comm-value {
+            font-size: 13px;
             font-weight: 900;
-            display: flex;
-            align-items: center;
-            gap: 2px;
-            justify-content: flex-end;
+            color: var(--profit-green);
         }
 
         .card-desc {
             font-size: 12px;
             color: #8fa0b5;
             line-height: 1.4;
-            margin-bottom: 14px;
+            margin-bottom: 12px;
         }
 
         /* Referral Box */
@@ -260,7 +288,7 @@
             color: #000;
         }
 
-        /* Buttons */
+        /* Action Buttons */
         .launch-btn {
             display: flex;
             align-items: center;
@@ -297,7 +325,7 @@
             box-shadow: 0 6px 18px rgba(255, 30, 86, 0.35);
         }
 
-        /* Telegram Hub Section */
+        /* Telegram Hub */
         .telegram-box {
             background: linear-gradient(145deg, rgba(16, 25, 45, 0.9), rgba(9, 14, 25, 0.95));
             border: 1px solid rgba(0, 183, 255, 0.35);
@@ -380,21 +408,31 @@
 </head>
 <body>
 
-    <!-- Ambient Glowing Backdrops -->
+    <!-- Ambient Glow Lights -->
     <div class="ambient-sphere sphere-1"></div>
     <div class="ambient-sphere sphere-2"></div>
 
     <div class="container">
         
-        <!-- Header Section -->
+        <!-- Header -->
         <header>
             <div class="vip-pill">
                 <div class="live-dot"></div>
-                <span>Official Direct Portals</span>
+                <span>Direct Earning Gateways</span>
             </div>
-            <h1>Smart Pay Gateways</h1>
-            <p class="subtitle">Select your verified earning portal below & claim exclusive partner benefits.</p>
+            <h1>Smart Pay VIP Portals</h1>
         </header>
+
+        <!-- Daily Earning Hero Callout -->
+        <div class="profit-banner">
+            <div>
+                <div class="profit-title">Daily Earning Target</div>
+                <div style="font-size: 11px; color: #cbd5e1;">Live Platform Potential</div>
+            </div>
+            <div class="profit-amount">
+                <span>₹2,000 – ₹5,000+</span>
+            </div>
+        </div>
 
         <!-- 3 Portals -->
         <div class="cards-list">
@@ -412,16 +450,16 @@
                         </div>
                         <div class="brand-title">
                             <h2>Smart Wallet</h2>
-                            <span class="brand-pill pill-blue">High Yield</span>
+                            <span class="brand-pill pill-blue">High Payout</span>
                         </div>
                     </div>
-                    <div class="earning-stat">
-                        <div class="stat-label">Payouts</div>
-                        <div class="stat-value" style="color: #00ffaa;">⚡ Instant</div>
+                    <div class="commission-badge">
+                        <div class="comm-label">Commission</div>
+                        <div class="comm-value">5% + ₹8</div>
                     </div>
                 </div>
 
-                <p class="card-desc">Rapid deposits, secure automated transactions, and 24/7 withdrawal access.</p>
+                <p class="card-desc">Rapid deposits, direct settlements, and instant automated payout routing.</p>
 
                 <div class="referral-box">
                     <div class="ref-meta">
@@ -451,13 +489,13 @@
                             <span class="brand-pill pill-gold">Fast Trading</span>
                         </div>
                     </div>
-                    <div class="earning-stat">
-                        <div class="stat-label">Returns</div>
-                        <div class="stat-value" style="color: #ffd000;">🔥 Maximum</div>
+                    <div class="commission-badge">
+                        <div class="comm-label">Commission</div>
+                        <div class="comm-value" style="color: #ffd000;">4.0%</div>
                     </div>
                 </div>
 
-                <p class="card-desc">High-speed execution trading terminal built for accelerated multi-currency earnings.</p>
+                <p class="card-desc">High-speed execution trading terminal built for fast multi-currency turns.</p>
 
                 <div class="referral-box">
                     <div class="ref-meta">
@@ -472,7 +510,7 @@
                 </a>
             </div>
 
-            <!-- 3. COMEPAY (Fully Rendered) -->
+            <!-- 3. COMEPAY -->
             <div class="vip-card" style="border-color: rgba(255, 79, 121, 0.25);">
                 <div class="card-top">
                     <div class="card-brand">
@@ -487,13 +525,13 @@
                             <span class="brand-pill pill-coral">Merchant Hub</span>
                         </div>
                     </div>
-                    <div class="earning-stat">
-                        <div class="stat-label">Security</div>
-                        <div class="stat-value" style="color: #38bdf8;">🛡️ Verified</div>
+                    <div class="commission-badge">
+                        <div class="comm-label">Commission</div>
+                        <div class="comm-value" style="color: #ff7594;">3.0%</div>
                     </div>
                 </div>
 
-                <p class="card-desc">Regional INR merchant processing network with automated fast routing & payouts.</p>
+                <p class="card-desc">Regional INR merchant processing network with automated fast routing.</p>
 
                 <div class="referral-box">
                     <div class="ref-meta">
@@ -515,7 +553,7 @@
             <div class="tg-header">
                 <span>💬</span> Official Telegram Community
             </div>
-            <div class="tg-desc">Join the channel for payout updates or contact 24/7 VIP support.</div>
+            <div class="tg-desc">Join the channel for payout proofs or contact 24/7 VIP support.</div>
             <div class="tg-actions">
                 <a href="https://t.me/smartwallet3711" target="_blank" rel="noopener noreferrer" class="tg-btn tg-channel">
                     📢 Channel
