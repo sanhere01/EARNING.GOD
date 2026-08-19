@@ -1,774 +1,561 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Earn With San | Ultimate Earning Hub</title>
-
-<!-- Modern Typography -->
-<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800;900&family=Outfit:wght@500;700;800;900&display=swap" rel="stylesheet">
-<!-- FontAwesome 6 Icons -->
-<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
-
-<style>
-/* --- CORE DESIGN SYSTEM --- */
-:root {
-  --bg-dark: #070913;
-  --card-bg: rgba(20, 24, 45, 0.65);
-  --neon-gold: #ffb703;
-  --neon-cyan: #00f0ff;
-  --neon-green: #00ff66;
-  --neon-purple: #9d4edd;
-  --text-main: #ffffff;
-  --text-muted: #94a3b8;
-}
-
-* {
-  margin: 0;
-  padding: 0;
-  box-sizing: border-box;
-  font-family: 'Plus Jakarta Sans', sans-serif;
-  scroll-behavior: smooth;
-}
-
-body {
-  background: var(--bg-dark);
-  color: var(--text-main);
-  overflow-x: hidden;
-  position: relative;
-}
-
-/* --- DYNAMIC BACKGROUND & FLOATING MONEY --- */
-.bg-decor {
-  position: fixed;
-  inset: 0;
-  z-index: -2;
-  pointer-events: none;
-  overflow: hidden;
-}
-
-.glow-orb {
-  position: absolute;
-  border-radius: 50%;
-  filter: blur(140px);
-  opacity: 0.35;
-}
-
-.orb-gold {
-  width: 500px;
-  height: 500px;
-  background: var(--neon-gold);
-  top: -100px;
-  right: -100px;
-  animation: floatOrb 12s infinite alternate ease-in-out;
-}
-
-.orb-purple {
-  width: 600px;
-  height: 600px;
-  background: var(--neon-purple);
-  bottom: -150px;
-  left: -150px;
-  animation: floatOrb 16s infinite alternate ease-in-out;
-}
-
-@keyframes floatOrb {
-  0% { transform: translate(0, 0) scale(1); }
-  100% { transform: translate(-80px, 80px) scale(1.15); }
-}
-
-/* Floating Currency Particles in Canvas */
-#money-canvas {
-  position: fixed;
-  inset: 0;
-  z-index: -1;
-  pointer-events: none;
-}
-
-/* --- NAVIGATION --- */
-nav {
-  position: fixed;
-  top: 15px;
-  left: 50%;
-  transform: translateX(-50%);
-  width: 92%;
-  max-width: 1250px;
-  padding: 12px 28px;
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  border-radius: 100px;
-  background: rgba(12, 16, 32, 0.85);
-  backdrop-filter: blur(20px);
-  border: 1px solid rgba(255, 255, 255, 0.12);
-  z-index: 1000;
-  box-shadow: 0 15px 35px rgba(0, 0, 0, 0.6), 0 0 15px rgba(0, 240, 255, 0.15);
-}
-
-.logo {
-  font-family: 'Outfit', sans-serif;
-  font-size: 26px;
-  font-weight: 900;
-  letter-spacing: -0.5px;
-  background: linear-gradient(135deg, var(--neon-gold), var(--neon-cyan));
-  -webkit-background-clip: text;
-  color: transparent;
-  display: flex;
-  align-items: center;
-  gap: 12px;
-}
-
-.logo-avatar {
-  width: 42px;
-  height: 42px;
-  border-radius: 50%;
-  border: 2px solid var(--neon-gold);
-  box-shadow: 0 0 12px var(--neon-gold);
-}
-
-.menu {
-  display: flex;
-  gap: 10px;
-}
-
-.menu a {
-  text-decoration: none;
-  color: #cbd5e1;
-  padding: 10px 20px;
-  border-radius: 100px;
-  font-weight: 700;
-  font-size: 14px;
-  transition: all 0.3s ease;
-}
-
-.menu a:hover {
-  color: #fff;
-  background: rgba(0, 240, 255, 0.15);
-  box-shadow: 0 0 15px rgba(0, 240, 255, 0.3);
-}
-
-/* --- HERO SECTION --- */
-.hero {
-  min-height: 100vh;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 40px;
-  padding: 140px 8% 60px;
-  max-width: 1400px;
-  margin: 0 auto;
-}
-
-.hero-left {
-  flex: 1.2;
-}
-
-.badge-vip {
-  display: inline-flex;
-  align-items: center;
-  gap: 10px;
-  padding: 8px 20px;
-  border-radius: 100px;
-  background: rgba(255, 183, 3, 0.12);
-  border: 1px solid var(--neon-gold);
-  color: var(--neon-gold);
-  font-size: 13px;
-  font-weight: 800;
-  letter-spacing: 1.5px;
-  margin-bottom: 24px;
-  text-transform: uppercase;
-  box-shadow: 0 0 20px rgba(255, 183, 3, 0.3);
-}
-
-.hero-left h1 {
-  font-family: 'Outfit', sans-serif;
-  font-size: 62px;
-  line-height: 1.08;
-  font-weight: 900;
-  letter-spacing: -1px;
-  margin-bottom: 24px;
-}
-
-.hero-left h1 span.gold-txt {
-  background: linear-gradient(135deg, #ffe600, #ffb703);
-  -webkit-background-clip: text;
-  color: transparent;
-  text-shadow: 0 0 30px rgba(255, 183, 3, 0.4);
-}
-
-.hero-left h1 span.cyan-txt {
-  background: linear-gradient(135deg, #00f0ff, #7000ff);
-  -webkit-background-clip: text;
-  color: transparent;
-}
-
-.hero-left p {
-  font-size: 18px;
-  line-height: 1.6;
-  color: var(--text-muted);
-  margin-bottom: 36px;
-  max-width: 580px;
-}
-
-.hero-btns {
-  display: flex;
-  gap: 16px;
-  flex-wrap: wrap;
-}
-
-.btn-glow-gold {
-  text-decoration: none;
-  padding: 18px 36px;
-  border-radius: 100px;
-  font-weight: 800;
-  font-size: 16px;
-  color: #000;
-  background: linear-gradient(135deg, #ffe600, var(--neon-gold));
-  box-shadow: 0 10px 30px rgba(255, 183, 3, 0.4), inset 0 2px 2px rgba(255, 255, 255, 0.8);
-  transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
-  display: inline-flex;
-  align-items: center;
-  gap: 12px;
-}
-
-.btn-glow-gold:hover {
-  transform: translateY(-50px) scale(1.04);
-  box-shadow: 0 15px 40px rgba(255, 183, 3, 0.6);
-}
-
-.btn-glow-cyan {
-  text-decoration: none;
-  padding: 18px 36px;
-  border-radius: 100px;
-  font-weight: 800;
-  font-size: 16px;
-  color: #fff;
-  background: rgba(0, 240, 255, 0.1);
-  border: 1px solid var(--neon-cyan);
-  box-shadow: 0 0 20px rgba(0, 240, 255, 0.2);
-  transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
-  display: inline-flex;
-  align-items: center;
-  gap: 12px;
-}
-
-.btn-glow-cyan:hover {
-  background: var(--neon-cyan);
-  color: #000;
-  transform: translateY(-4px);
-  box-shadow: 0 15px 35px rgba(0, 240, 255, 0.5);
-}
-
-/* HERO RIGHT - MONEY & CARTOON ART */
-.hero-right {
-  flex: 1;
-  position: relative;
-  display: flex;
-  justify-content: center;
-}
-
-.hero-art-wrapper {
-  position: relative;
-  width: 100%;
-  max-width: 440px;
-}
-
-.cartoon-main {
-  width: 100%;
-  border-radius: 32px;
-  border: 2px solid rgba(255, 255, 255, 0.2);
-  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.8), 0 0 40px rgba(157, 78, 221, 0.3);
-  animation: floatArt 4s infinite ease-in-out alternate;
-}
-
-@keyframes floatArt {
-  0% { transform: translateY(0px) rotate(0deg); }
-  100% { transform: translateY(-15px) rotate(2deg); }
-}
-
-/* Floating Overlay Money Badges */
-.floating-money-badge {
-  position: absolute;
-  padding: 12px 20px;
-  background: rgba(12, 16, 32, 0.9);
-  border: 1px solid var(--neon-green);
-  border-radius: 20px;
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  box-shadow: 0 10px 30px rgba(0, 255, 102, 0.3);
-  backdrop-filter: blur(10px);
-}
-
-.badge-top-left {
-  top: -20px;
-  left: -20px;
-  animation: pulseBadge 3s infinite alternate;
-}
-
-.badge-bottom-right {
-  bottom: -20px;
-  right: -20px;
-  animation: pulseBadge 3s infinite 1.5s alternate;
-}
-
-@keyframes pulseBadge {
-  0% { transform: scale(0.95); }
-  100% { transform: scale(1.05); }
-}
-
-/* --- LIVE TICKER --- */
-.ticker-wrap {
-  width: 100%;
-  background: rgba(0, 0, 0, 0.6);
-  border-y: 1px solid rgba(255, 255, 255, 0.1);
-  padding: 16px 0;
-  overflow: hidden;
-  position: relative;
-}
-
-.ticker-move {
-  display: flex;
-  gap: 50px;
-  width: max-content;
-  animation: tickerAnim 25s linear infinite;
-}
-
-@keyframes tickerAnim {
-  0% { transform: translateX(0); }
-  100% { transform: translateX(-50%); }
-}
-
-.ticker-item {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  font-weight: 700;
-  font-size: 15px;
-}
-
-.ticker-item span {
-  color: var(--neon-green);
-  font-size: 16px;
-}
-
-/* --- APPS SHOWCASE --- */
-.apps-section {
-  padding: 100px 8%;
-  max-width: 1400px;
-  margin: 0 auto;
-}
-
-.section-title {
-  text-align: center;
-  margin-bottom: 60px;
-}
-
-.section-title h2 {
-  font-family: 'Outfit', sans-serif;
-  font-size: 48px;
-  font-weight: 900;
-  margin-bottom: 12px;
-  background: linear-gradient(135deg, #fff, var(--neon-gold));
-  -webkit-background-clip: text;
-  color: transparent;
-}
-
-.section-title p {
-  color: var(--text-muted);
-  font-size: 18px;
-}
-
-.apps-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
-  gap: 32px;
-}
-
-.app-card-3d {
-  background: var(--card-bg);
-  border: 1px solid rgba(255, 255, 255, 0.1);
-  border-radius: 30px;
-  padding: 30px;
-  backdrop-filter: blur(20px);
-  position: relative;
-  overflow: hidden;
-  transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
-}
-
-.app-card-3d:hover {
-  transform: translateY(-12px) scale(1.02);
-  border-color: var(--neon-gold);
-  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.8), 0 0 30px rgba(255, 183, 3, 0.25);
-}
-
-.app-card-head {
-  display: flex;
-  align-items: center;
-  gap: 16px;
-  margin-bottom: 24px;
-}
-
-.app-img-icon {
-  width: 70px;
-  height: 70px;
-  border-radius: 20px;
-  object-fit: cover;
-  border: 2px solid var(--neon-cyan);
-  box-shadow: 0 0 15px rgba(0, 240, 255, 0.4);
-}
-
-.app-card-head h3 {
-  font-family: 'Outfit', sans-serif;
-  font-size: 26px;
-  font-weight: 800;
-}
-
-.app-info-list {
-  background: rgba(0, 0, 0, 0.3);
-  border-radius: 18px;
-  padding: 16px;
-  margin-bottom: 24px;
-  display: flex;
-  flex-direction: column;
-  gap: 10px;
-}
-
-.app-info-row {
-  display: flex;
-  justify-content: space-between;
-  font-size: 14px;
-}
-
-.app-info-row span {
-  color: var(--text-muted);
-}
-
-.app-info-row strong {
-  color: var(--neon-green);
-  font-weight: 800;
-}
-
-.btn-app-join {
-  display: block;
-  width: 100%;
-  text-align: center;
-  padding: 16px;
-  border-radius: 100px;
-  background: linear-gradient(135deg, var(--neon-cyan), #0072ff);
-  color: #fff;
-  text-decoration: none;
-  font-weight: 800;
-  font-size: 16px;
-  letter-spacing: 0.5px;
-  box-shadow: 0 8px 25px rgba(0, 240, 255, 0.3);
-  transition: all 0.3s ease;
-}
-
-.btn-app-join:hover {
-  box-shadow: 0 12px 35px rgba(0, 240, 255, 0.6);
-  transform: scale(1.02);
-}
-
-/* --- CONTACT DETAILS SECTION --- */
-.contact-section {
-  padding: 80px 8% 120px;
-  max-width: 1300px;
-  margin: 0 auto;
-}
-
-.contact-cards-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-  gap: 24px;
-  margin-top: 40px;
-}
-
-.social-glass-card {
-  display: flex;
-  align-items: center;
-  gap: 20px;
-  padding: 24px;
-  border-radius: 24px;
-  background: rgba(18, 22, 42, 0.75);
-  border: 1px solid rgba(255, 255, 255, 0.12);
-  text-decoration: none;
-  color: #fff;
-  backdrop-filter: blur(20px);
-  transition: all 0.35s ease;
-  position: relative;
-  overflow: hidden;
-}
-
-.social-glass-card:hover {
-  transform: translateY(-8px) scale(1.02);
-  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.6);
-}
-
-.social-icon-box {
-  width: 60px;
-  height: 60px;
-  border-radius: 20px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  font-size: 28px;
-  color: #fff;
-  flex-shrink: 0;
-}
-
-.social-card-details h4 {
-  font-family: 'Outfit', sans-serif;
-  font-size: 20px;
-  font-weight: 800;
-  margin-bottom: 4px;
-}
-
-.social-card-details p {
-  font-size: 13px;
-  color: var(--text-muted);
-}
-
-/* Social Custom Styling */
-.card-telegram .social-icon-box {
-  background: linear-gradient(135deg, #0088cc, #24A1DE);
-  box-shadow: 0 8px 20px rgba(36, 161, 222, 0.4);
-}
-.card-telegram:hover {
-  border-color: #24A1DE;
-  box-shadow: 0 15px 30px rgba(36, 161, 222, 0.3);
-}
-
-.card-whatsapp .social-icon-box {
-  background: linear-gradient(135deg, #25D366, #128C7E);
-  box-shadow: 0 8px 20px rgba(37, 211, 102, 0.4);
-}
-.card-whatsapp:hover {
-  border-color: #25D366;
-  box-shadow: 0 15px 30px rgba(37, 211, 102, 0.3);
-}
-
-.card-instagram .social-icon-box {
-  background: linear-gradient(135deg, #f09433, #e6683c, #dc2743, #cc2366, #bc1888);
-  box-shadow: 0 8px 20px rgba(220, 39, 67, 0.4);
-}
-.card-instagram:hover {
-  border-color: #dc2743;
-  box-shadow: 0 15px 30px rgba(220, 39, 67, 0.3);
-}
-
-/* --- FOOTER --- */
-footer {
-  padding: 50px 20px;
-  text-align: center;
-  border-top: 1px solid rgba(255, 255, 255, 0.1);
-  background: rgba(4, 6, 14, 0.95);
-}
-
-footer h3 {
-  font-family: 'Outfit', sans-serif;
-  font-size: 26px;
-  font-weight: 800;
-  color: var(--neon-gold);
-  margin-bottom: 8px;
-}
-
-footer p {
-  color: var(--text-muted);
-  font-size: 14px;
-}
-
-@media(max-width: 900px) {
-  .menu { display: none; }
-  .hero { flex-direction: column; text-align: center; padding-top: 120px; }
-  .hero-left h1 { font-size: 42px; }
-  .hero-left p { margin: 0 auto 30px; }
-  .hero-btns { justify-content: center; }
-  .hero-art-wrapper { max-width: 320px; margin-top: 20px; }
-}
-</style>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>VIP Gateway | Premium Financial Hub</title>
+    <style>
+        :root {
+            --bg: #060913;
+            --card-bg: rgba(15, 23, 42, 0.8);
+            --gold-gradient: linear-gradient(135deg, #FFF3B0 0%, #CA9E42 50%, #8A641A 100%);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        html, body {
+            background-color: var(--bg);
+            color: #ffffff;
+            min-height: 100%;
+            overflow-x: hidden;
+        }
+
+        body {
+            padding: 20px 14px 100px; /* Ample bottom padding so nothing gets hidden */
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            position: relative;
+        }
+
+        /* Ambient Glow Lights */
+        .ambient-sphere {
+            position: fixed;
+            border-radius: 50%;
+            filter: blur(100px);
+            pointer-events: none;
+            z-index: 0;
+            opacity: 0.3;
+            animation: floatGlow 8s infinite alternate ease-in-out;
+        }
+        .sphere-1 { width: 320px; height: 320px; top: -50px; left: -80px; background: #0066ff; }
+        .sphere-2 { width: 350px; height: 350px; bottom: 50px; right: -80px; background: #ff9900; animation-delay: 2.5s; }
+
+        @keyframes floatGlow {
+            0% { transform: scale(1) translateY(0); opacity: 0.2; }
+            100% { transform: scale(1.15) translateY(20px); opacity: 0.4; }
+        }
+
+        .container {
+            width: 100%;
+            max-width: 440px;
+            position: relative;
+            z-index: 2;
+        }
+
+        /* VIP Header */
+        header {
+            text-align: center;
+            margin-bottom: 22px;
+        }
+
+        .vip-pill {
+            display: inline-flex;
+            align-items: center;
+            gap: 7px;
+            padding: 5px 16px;
+            border-radius: 30px;
+            background: rgba(255, 215, 0, 0.08);
+            border: 1px solid rgba(255, 215, 0, 0.35);
+            box-shadow: 0 0 15px rgba(255, 215, 0, 0.15);
+            margin-bottom: 10px;
+        }
+        .vip-pill span {
+            font-size: 10px;
+            font-weight: 800;
+            letter-spacing: 1.2px;
+            text-transform: uppercase;
+            background: var(--gold-gradient);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        .live-dot {
+            width: 6px;
+            height: 6px;
+            background: #00ff88;
+            border-radius: 50%;
+            box-shadow: 0 0 8px #00ff88;
+            animation: pulse 1.5s infinite;
+        }
+        @keyframes pulse { 0%, 100% { opacity: 1; } 50% { opacity: 0.3; } }
+
+        h1 {
+            font-size: 24px;
+            font-weight: 900;
+            letter-spacing: -0.5px;
+            margin-bottom: 6px;
+            background: linear-gradient(180deg, #FFFFFF 20%, #94A3B8 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        p.subtitle {
+            color: #7e8b9f;
+            font-size: 12px;
+            line-height: 1.4;
+        }
+
+        /* Cards List */
+        .cards-list {
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+            margin-bottom: 20px;
+        }
+
+        .vip-card {
+            background: var(--card-bg);
+            border-radius: 20px;
+            padding: 16px;
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            box-shadow: 0 12px 30px -5px rgba(0, 0, 0, 0.6);
+            transition: transform 0.2s ease, border-color 0.2s ease;
+        }
+        .vip-card:active {
+            transform: scale(0.99);
+        }
+
+        .card-top {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 12px;
+        }
+
+        .card-brand {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .brand-icon {
+            width: 48px;
+            height: 48px;
+            border-radius: 14px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 6px 15px rgba(0,0,0,0.35), inset 0 1px 1px rgba(255,255,255,0.4);
+            flex-shrink: 0;
+        }
+
+        .icon-blue { background: radial-gradient(circle at 30% 30%, #2998ff, #0048cc); }
+        .icon-gold { background: radial-gradient(circle at 30% 30%, #ffd952, #bd8400); }
+        .icon-coral { background: radial-gradient(circle at 30% 30%, #ff4b72, #bd0a32); }
+
+        .brand-icon svg {
+            width: 26px;
+            height: 26px;
+            filter: drop-shadow(0 2px 4px rgba(0,0,0,0.3));
+        }
+
+        .brand-title h2 {
+            font-size: 17px;
+            font-weight: 800;
+            color: #ffffff;
+        }
+
+        .brand-pill {
+            display: inline-block;
+            font-size: 8.5px;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 0.6px;
+            padding: 2px 7px;
+            border-radius: 5px;
+            margin-top: 2px;
+        }
+        .pill-blue { background: rgba(0, 132, 255, 0.15); color: #4db1ff; border: 1px solid rgba(0, 132, 255, 0.3); }
+        .pill-gold { background: rgba(255, 183, 0, 0.15); color: #ffd000; border: 1px solid rgba(255, 183, 0, 0.3); }
+        .pill-coral { background: rgba(255, 59, 104, 0.15); color: #ff7594; border: 1px solid rgba(255, 59, 104, 0.3); }
+
+        .earning-stat {
+            text-align: right;
+        }
+        .stat-label {
+            font-size: 9px;
+            color: #64748b;
+            font-weight: 700;
+            text-transform: uppercase;
+        }
+        .stat-value {
+            font-size: 12px;
+            font-weight: 900;
+            display: flex;
+            align-items: center;
+            gap: 2px;
+            justify-content: flex-end;
+        }
+
+        .card-desc {
+            font-size: 12px;
+            color: #8fa0b5;
+            line-height: 1.4;
+            margin-bottom: 14px;
+        }
+
+        /* Referral Box */
+        .referral-box {
+            background: rgba(7, 11, 20, 0.9);
+            border: 1px solid rgba(255, 255, 255, 0.06);
+            border-radius: 12px;
+            padding: 8px 12px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 12px;
+        }
+
+        .ref-meta {
+            display: flex;
+            flex-direction: column;
+        }
+        .ref-tag {
+            font-size: 8.5px;
+            font-weight: 800;
+            color: #5c6c84;
+            text-transform: uppercase;
+            letter-spacing: 0.6px;
+        }
+        .ref-code {
+            font-size: 14px;
+            font-weight: 900;
+            letter-spacing: 1.2px;
+            font-family: 'Courier New', Courier, monospace;
+        }
+
+        .copy-btn {
+            background: rgba(255, 255, 255, 0.08);
+            border: 1px solid rgba(255, 255, 255, 0.12);
+            color: #ffffff;
+            padding: 6px 12px;
+            border-radius: 8px;
+            font-size: 11px;
+            font-weight: 700;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+        .copy-btn:active {
+            background: #ffffff;
+            color: #000;
+        }
+
+        /* Buttons */
+        .launch-btn {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 7px;
+            width: 100%;
+            padding: 12px;
+            border-radius: 12px;
+            font-size: 13.5px;
+            font-weight: 800;
+            text-decoration: none;
+            letter-spacing: 0.3px;
+        }
+        .launch-btn:active {
+            transform: translateY(1px) scale(0.98);
+        }
+
+        .btn-sw {
+            background: linear-gradient(180deg, #1b8aff 0%, #005ae0 100%);
+            color: #ffffff;
+            border: 1px solid #47a3ff;
+            box-shadow: 0 6px 18px rgba(0, 102, 255, 0.35);
+        }
+        .btn-lp {
+            background: linear-gradient(180deg, #ffc824 0%, #e09b00 100%);
+            color: #120c00;
+            border: 1px solid #ffe37d;
+            box-shadow: 0 6px 18px rgba(247, 171, 0, 0.35);
+        }
+        .btn-cp {
+            background: linear-gradient(180deg, #ff4f79 0%, #db1241 100%);
+            color: #ffffff;
+            border: 1px solid #ff7da0;
+            box-shadow: 0 6px 18px rgba(255, 30, 86, 0.35);
+        }
+
+        /* Telegram Hub Section */
+        .telegram-box {
+            background: linear-gradient(145deg, rgba(16, 25, 45, 0.9), rgba(9, 14, 25, 0.95));
+            border: 1px solid rgba(0, 183, 255, 0.35);
+            border-radius: 20px;
+            padding: 16px;
+            text-align: center;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+            margin-top: 10px;
+        }
+        .tg-header {
+            font-size: 14px;
+            font-weight: 800;
+            margin-bottom: 3px;
+            color: #ffffff;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+        }
+        .tg-desc {
+            font-size: 11px;
+            color: #7b8fa7;
+            margin-bottom: 12px;
+        }
+        .tg-actions {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px;
+        }
+        .tg-btn {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+            padding: 10px;
+            border-radius: 10px;
+            font-size: 12px;
+            font-weight: 700;
+            text-decoration: none;
+            transition: 0.15s ease;
+        }
+        .tg-channel {
+            background: rgba(0, 162, 255, 0.12);
+            color: #38bdf8;
+            border: 1px solid rgba(0, 162, 255, 0.3);
+        }
+        .tg-agent {
+            background: #0088cc;
+            color: #ffffff;
+            box-shadow: 0 4px 14px rgba(0, 136, 204, 0.35);
+        }
+        .tg-btn:active { transform: scale(0.96); }
+
+        /* Toast Feedback */
+        #toast {
+            position: fixed;
+            bottom: 24px;
+            left: 50%;
+            transform: translateX(-50%) translateY(100px);
+            background: #00e676;
+            color: #032b13;
+            font-weight: 800;
+            font-size: 12px;
+            padding: 10px 20px;
+            border-radius: 30px;
+            box-shadow: 0 10px 30px rgba(0, 230, 118, 0.4);
+            opacity: 0;
+            pointer-events: none;
+            transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            z-index: 999;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+        #toast.show {
+            transform: translateX(-50%) translateY(0);
+            opacity: 1;
+        }
+    </style>
 </head>
 <body>
 
-<!-- Dynamic Background Layer -->
-<div class="bg-decor">
-  <div class="glow-orb orb-gold"></div>
-  <div class="glow-orb orb-purple"></div>
-</div>
-<canvas id="money-canvas"></canvas>
+    <!-- Ambient Glowing Backdrops -->
+    <div class="ambient-sphere sphere-1"></div>
+    <div class="ambient-sphere sphere-2"></div>
 
-<!-- Top Navigation -->
-<nav>
-  <div class="logo">
-    <img src="https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?auto=format&fit=crop&w=150&q=80" alt="Logo Avatar" class="logo-avatar">
-    Earn With San
-  </div>
-  <div class="menu">
-    <a href="#">Home</a>
-    <a href="#apps">Earning Apps</a>
-    <a href="#contact">Contact Support</a>
-  </div>
-</nav>
+    <div class="container">
+        
+        <!-- Header Section -->
+        <header>
+            <div class="vip-pill">
+                <div class="live-dot"></div>
+                <span>Official Direct Portals</span>
+            </div>
+            <h1>Smart Pay Gateways</h1>
+            <p class="subtitle">Select your verified earning portal below & claim exclusive partner benefits.</p>
+        </header>
 
-<!-- Hero Section -->
-<section class="hero">
-  <div class="hero-left">
-    <div class="badge-vip">
-      <i class="fa-solid fa-crown"></i> VIP EARNING ECOSYSTEM
-    </div>
-    <h1>Make Real <span class="gold-txt">Cash & USDT</span> Every Single Day <span class="cyan-txt">🚀</span></h1>
-    <p>Join verified referral platforms, maximize your daily profit commissions, and get 24/7 dedicated support.</p>
-    <div class="hero-btns">
-      <a href="#apps" class="btn-glow-gold"><i class="fa-solid fa-sack-dollar"></i> Start Earning Now</a>
-      <a href="https://t.me/earnwithsan" target="_blank" class="btn-glow-cyan"><i class="fab fa-telegram"></i> Telegram Channel</a>
-    </div>
-  </div>
+        <!-- 3 Portals -->
+        <div class="cards-list">
 
-  <div class="hero-right">
-    <div class="hero-art-wrapper">
-      <!-- Cartoon Earning Illustration -->
-      <img src="https://images.unsplash.com/photo-1579621970563-ebec7560ff3e?auto=format&fit=crop&w=800&q=80" alt="Money & Wealth Concept" class="cartoon-main">
-      
-      <!-- Floating Badges -->
-      <div class="floating-money-badge badge-top-left">
-        <i class="fa-solid fa-money-bill-trend-up" style="color:var(--neon-green); font-size: 24px;"></i>
-        <div>
-          <div style="font-size: 11px; color: var(--text-muted);">Daily Payouts</div>
-          <strong style="color: #fff; font-size: 15px;">100% Verified</strong>
+            <!-- 1. SMART WALLET -->
+            <div class="vip-card">
+                <div class="card-top">
+                    <div class="card-brand">
+                        <div class="brand-icon icon-blue">
+                            <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                <path d="M19 7H5C3.89543 7 3 7.89543 3 9V18C3 19.1046 3.89543 20 5 20H19C20.1046 20 21 19.1046 21 18V9C21 7.89543 20.1046 7 19 7Z" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                                <path d="M16 7V5C16 3.89543 15.1046 3 14 3H7C5.89543 3 5 3.89543 5 5V7" stroke="white" stroke-width="2" stroke-linecap="round"/>
+                                <circle cx="16.5" cy="13.5" r="1.5" fill="white"/>
+                            </svg>
+                        </div>
+                        <div class="brand-title">
+                            <h2>Smart Wallet</h2>
+                            <span class="brand-pill pill-blue">High Yield</span>
+                        </div>
+                    </div>
+                    <div class="earning-stat">
+                        <div class="stat-label">Payouts</div>
+                        <div class="stat-value" style="color: #00ffaa;">⚡ Instant</div>
+                    </div>
+                </div>
+
+                <p class="card-desc">Rapid deposits, secure automated transactions, and 24/7 withdrawal access.</p>
+
+                <div class="referral-box">
+                    <div class="ref-meta">
+                        <span class="ref-tag">VIP Referral Code</span>
+                        <span class="ref-code" style="color: #60a5fa;">4B47AR4D</span>
+                    </div>
+                    <button class="copy-btn" onclick="copyKey('4B47AR4D')">Copy</button>
+                </div>
+
+                <a href="https://h5.sw-smart13.top?invite=4B47AR4D" target="_blank" rel="noopener noreferrer" class="launch-btn btn-sw">
+                    <span>Open Smart Wallet ↗</span>
+                </a>
+            </div>
+
+            <!-- 2. LINKPAY -->
+            <div class="vip-card" style="border-color: rgba(255, 183, 0, 0.25);">
+                <div class="card-top">
+                    <div class="card-brand">
+                        <div class="brand-icon icon-gold">
+                            <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                <circle cx="12" cy="12" r="9" stroke="#120c00" stroke-width="2"/>
+                                <path d="M12 6V18M9 9H15C16 9 16.5 10 16.5 10.5C16.5 11.5 15.5 12 14.5 12H9.5M9 12H15C16 12 16.5 12.5 16.5 13.5C16.5 14.5 15.5 15 14.5 15H9" stroke="#120c00" stroke-width="2" stroke-linecap="round"/>
+                            </svg>
+                        </div>
+                        <div class="brand-title">
+                            <h2>Linkpay</h2>
+                            <span class="brand-pill pill-gold">Fast Trading</span>
+                        </div>
+                    </div>
+                    <div class="earning-stat">
+                        <div class="stat-label">Returns</div>
+                        <div class="stat-value" style="color: #ffd000;">🔥 Maximum</div>
+                    </div>
+                </div>
+
+                <p class="card-desc">High-speed execution trading terminal built for accelerated multi-currency earnings.</p>
+
+                <div class="referral-box">
+                    <div class="ref-meta">
+                        <span class="ref-tag">VIP Referral Code</span>
+                        <span class="ref-code" style="color: #ffd000;">bS6vVn</span>
+                    </div>
+                    <button class="copy-btn" onclick="copyKey('bS6vVn')">Copy</button>
+                </div>
+
+                <a href="https://mobile.linkpulsex.com/#/pages/auth/register?invite=bS6vVn" target="_blank" rel="noopener noreferrer" class="launch-btn btn-lp">
+                    <span>Open Linkpay ↗</span>
+                </a>
+            </div>
+
+            <!-- 3. COMEPAY (Fully Rendered) -->
+            <div class="vip-card" style="border-color: rgba(255, 79, 121, 0.25);">
+                <div class="card-top">
+                    <div class="card-brand">
+                        <div class="brand-icon icon-coral">
+                            <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                <path d="M3 17L9 11L13 15L21 7" stroke="white" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+                                <path d="M17 7H21V11" stroke="white" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+                            </svg>
+                        </div>
+                        <div class="brand-title">
+                            <h2>Comepay</h2>
+                            <span class="brand-pill pill-coral">Merchant Hub</span>
+                        </div>
+                    </div>
+                    <div class="earning-stat">
+                        <div class="stat-label">Security</div>
+                        <div class="stat-value" style="color: #38bdf8;">🛡️ Verified</div>
+                    </div>
+                </div>
+
+                <p class="card-desc">Regional INR merchant processing network with automated fast routing & payouts.</p>
+
+                <div class="referral-box">
+                    <div class="ref-meta">
+                        <span class="ref-tag">VIP Referral Code</span>
+                        <span class="ref-code" style="color: #ff7594;">dgTDDn</span>
+                    </div>
+                    <button class="copy-btn" onclick="copyKey('dgTDDn')">Copy</button>
+                </div>
+
+                <a href="https://comepayagent.net/#/?invite=dgTDDn" target="_blank" rel="noopener noreferrer" class="launch-btn btn-cp">
+                    <span>Open Comepay ↗</span>
+                </a>
+            </div>
+
         </div>
-      </div>
 
-      <div class="floating-money-badge badge-bottom-right">
-        <i class="fa-solid fa-gem" style="color:var(--neon-gold); font-size: 24px;"></i>
-        <div>
-          <div style="font-size: 11px; color: var(--text-muted);">High Commission</div>
-          <strong style="color: #fff; font-size: 15px;">Up to 4.0%</strong>
+        <!-- Telegram & Live Support Desk -->
+        <div class="telegram-box">
+            <div class="tg-header">
+                <span>💬</span> Official Telegram Community
+            </div>
+            <div class="tg-desc">Join the channel for payout updates or contact 24/7 VIP support.</div>
+            <div class="tg-actions">
+                <a href="https://t.me/smartwallet3711" target="_blank" rel="noopener noreferrer" class="tg-btn tg-channel">
+                    📢 Channel
+                </a>
+                <a href="https://t.me/agent_01011" target="_blank" rel="noopener noreferrer" class="tg-btn tg-agent">
+                    💬 @agent_01011
+                </a>
+            </div>
         </div>
-      </div>
-    </div>
-  </div>
-</section>
 
-<!-- Live Withdrawal Ticker -->
-<div class="ticker-wrap">
-  <div class="ticker-move" id="tickerContent">
-    <!-- Generated by JS -->
-  </div>
-</div>
-
-<!-- Apps Grid Section -->
-<section id="apps" class="apps-section">
-  <div class="section-title">
-    <h2>🔥 Premium Earning Platforms</h2>
-    <p>Pick your favorite platform and claim high sign-up bonuses!</p>
-  </div>
-
-  <div class="apps-grid">
-
-    <!-- Card 1 -->
-    <div class="app-card-3d">
-      <div class="app-card-head">
-        <img src="https://images.unsplash.com/photo-1621416894569-0f39ed31d247?auto=format&fit=crop&w=150&q=80" class="app-img-icon" alt="DIWAPAY">
-        <div>
-          <h3>DIWAPAY</h3>
-          <span style="font-size: 12px; color: var(--neon-gold); font-weight: 700;">★ TOP RATED</span>
-        </div>
-      </div>
-      <div class="app-info-list">
-        <div class="app-info-row"><span>Commission Rate</span><strong>4% Profit</strong></div>
-        <div class="app-info-row"><span>Daily Bonus</span><strong>Up to ₹1,500</strong></div>
-      </div>
-      <a class="btn-app-join" href="https://install.diwapwork.net/#/?invite=jbWLxw" target="_blank" rel="noopener noreferrer">JOIN DIWAPAY</a>
     </div>
 
-    <!-- Card 2 -->
-    <div class="app-card-3d">
-      <div class="app-card-head">
-        <img src="https://images.unsplash.com/photo-1611974789855-9c2a0a7236a3?auto=format&fit=crop&w=150&q=80" class="app-img-icon" alt="LINKPAY">
-        <div>
-          <h3>LINKPAY</h3>
-          <span style="font-size: 12px; color: var(--neon-cyan); font-weight: 700;">⚡ FAST PAYOUT</span>
-        </div>
-      </div>
-      <div class="app-info-list">
-        <div class="app-info-row"><span>Commission Rate</span><strong>4% Profit</strong></div>
-        <div class="app-info-row"><span>Status</span><strong>Selling Fast 🔥</strong></div>
-      </div>
-      <a class="btn-app-join" href="https://mobile.linkpulsex.com/#/pages/auth/register?invite=DfQENK" target="_blank" rel="noopener noreferrer">JOIN LINKPAY</a>
+    <!-- Feedback Toast -->
+    <div id="toast">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12"></polyline></svg>
+        <span>VIP Code Copied!</span>
     </div>
 
-    <!-- Card 3 -->
-    <div class="app-card-3d">
-      <div class="app-card-head">
-        <img src="https://images.unsplash.com/photo-1559526324-4b87b5e36e44?auto=format&fit=crop&w=150&q=80" class="app-img-icon" alt="SHAKTIPAY">
-        <div>
-          <h3>SHAKTIPAY</h3>
-          <span style="font-size: 12px; color: var(--neon-green); font-weight: 700;">✔ INSTANT WITHDRAW</span>
-        </div>
-      </div>
-      <div class="app-info-list">
-        <div class="app-info-row"><span>Commission Rate</span><strong>3.8% Profit</strong></div>
-        <div class="app-info-row"><span>Daily Earning</span><strong>Up to ₹1,000</strong></div>
-      </div>
-      <a class="btn-app-join" href="https://shaktipay.net/#/?invite=xB32Pu" target="_blank" rel="noopener noreferrer">JOIN SHAKTIPAY</a>
-    </div>
+    <script>
+        function copyKey(text) {
+            if (navigator.clipboard && window.isSecureContext) {
+                navigator.clipboard.writeText(text).then(showToast);
+            } else {
+                const input = document.createElement('input');
+                input.value = text;
+                document.body.appendChild(input);
+                input.select();
+                document.execCommand('copy');
+                document.body.removeChild(input);
+                showToast();
+            }
+        }
 
-    <!-- Card 4 -->
-    <div class="app-card-3d">
-      <div class="app-card-head">
-        <img src="https://images.unsplash.com/photo-1607604276583-eef5d076aa5f?auto=format&fit=crop&w=150&q=80" class="app-img-icon" alt="COMEPAY">
-        <div>
-          <h3>COMEPAY</h3>
-          <span style="font-size: 12px; color: var(--neon-gold); font-weight: 700;">🎁 EXTRA REWARDS</span>
-        </div>
-      </div>
-      <div class="app-info-list">
-        <div class="app-info-row"><span>Commission Rate</span><strong>3% Profit</strong></div>
-        <div class="app-info-row"><span>Sign-Up Bonus</span><strong>Up to ₹1,500</strong></div>
-      </div>
-      <a class="btn-app-join" href="https://comepaydown.net/#/?invite=dgTDDn" target="_blank" rel="noopener noreferrer">JOIN COMEPAY</a>
-    </div>
-
-    <!-- Card 5 -->
-    <div class="app-card-3d">
-      <div class="app-card-head">
-        <img src="https://images.unsplash.com/photo-1622979135225-d2ba269bc1bd?auto=format&fit=crop&w=150&q=80" class="app-img-icon" alt="WECOINPAY">
-        <div>
-          <h3>WECOINPAY</h3>
-          <span style="font-size: 12px; color: var(--neon-cyan); font-weight: 700;">💎 USDT TRADING</span>
-        </div>
-      </div>
-      <div class="app-info-list">
-        <div class="app-info-row"><span>Commission Rate</span><strong>4% Profit</strong></div>
-        <div class="app-info-row"><span>USDT Rate</span><strong>₹111 / USDT</strong></div>
-      </div>
-      <a class="btn-app-join" href="https://install.wecoin.top/#/?invite=aUCSZp" target="_blank" rel="noopener noreferrer">JOIN WECOINPAY</a>
-    </div>
-
-    <!-- Card 6 -->
-    <div class="app-card-3d">
-      <div class="app-card-head">
-        <img src="https://images.unsplash.com/photo-1563013544-824ae1b704d3?auto=format&fit=crop&w=150&q=80" class="app-img-icon" alt="DDPAY">
-        <div>
-          <h3>DDPAY</h3>
-          <span style="font-size: 12px; color: var(--neon-purple); font-weight: 700;">🚀 HIGH YIELD</span>
-        </div>
-      </div>
-      <div class="app-info-list">
-        <div class="app-info-row"><span>Commission Rate</span><strong>4% Profit</strong></div>
-        <div class="app-info-row"><span>Daily Bonus</span><strong>Up to ₹1,500</strong></div>
-      </div>
-      <a class="btn-app-join" href="https://dd-pay.net/#/?invite=oPiBxV" target="_blank" rel="noopener noreferrer">JOIN DDPAY</a>
-    </div>
-
-  </div>
-</section>
-
-<!-- Official Social Contact Section -->
-<section id="contact" class="contact-section">
-  <div class="section-title">
-    <h2>💬 Official Support & Socials</h2>
-    <p>Reach out to us anytime on our official channels!</p>
-  </div>
-
-  <d
+        function showToast() {
+            const toast = document.getElementById('toast');
+            toast.classList.add('show');
+            setTimeout(() => {
+                toast.classList.remove('show');
+            }, 1800);
+        }
+    </script>
+</body>
+</html>
